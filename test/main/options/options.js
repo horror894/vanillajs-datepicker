@@ -265,6 +265,18 @@ describe('options', function () {
   });
 
   describe('defaultViewDate', function () {
+    it('keeps the focused year when drilling into its decade', function () {
+      const {dp, picker} = createDP(input, {startView: 3, defaultViewDate: new Date(1922, 2, 10)});
+      dp.show();
+
+      picker.querySelector('.decade.focused').click();
+
+      expect(getViewSwitch(picker).textContent, 'to be', '1920-1929');
+      expect(picker.querySelector('.year.focused').textContent, 'to be', '1922');
+      expect(dp.dates, 'to equal', []);
+      dp.destroy();
+    });
+
     it('specifies the start view date in the case no selection is made', function () {
       const date = new Date(1984, 0, 24);
       const {dp, picker} = createDP(input, {defaultViewDate: date});

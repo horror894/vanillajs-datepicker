@@ -1667,10 +1667,13 @@ var Datepicker = (function () {
       return;
     }
 
-    const {id, isMinView} = datepicker.picker.currentView;
+    const {id, isMinView, focused} = datepicker.picker.currentView;
     const data = target.dataset;
     if (isMinView) {
       datepicker.setDate(Number(data.date));
+    } else if (id === 3 && Number(data.year) === focused) {
+      // Keep the year within the focused decade when switching to the years view.
+      datepicker.picker.changeView(id - 1).render();
     } else if (id === 1) {
       goToSelectedMonthOrYear(datepicker, Number(data.month));
     } else {
